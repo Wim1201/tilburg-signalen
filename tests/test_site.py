@@ -1577,7 +1577,7 @@ class InDeBrowser(unittest.TestCase):
     def test_address_tab_lists_the_notices_about_the_address(self):
         seen = self.seen["adres"]["notices"]
         groups = {name: [entry for entry in ids if entry.startswith("test-")] for name, ids in seen["groups"].items()}
-        self.assertEqual(groups, {"Dit adres": ["test-adres-zelf"], "Mogelijk dit adres": ["test-adres-zonder", "test-adres-perceel"],
+        self.assertEqual(groups, {"Dit adres": ["test-adres-zelf", "test-adres-besluit"], "Mogelijk dit adres": ["test-adres-zonder", "test-adres-perceel"],
                                   "Zelfde straat, zonder huisnummer": ["test-adres-straat"]})
         shown = {entry for ids in seen["groups"].values() for entry in ids}
         self.assertFalse({"test-adres-buren", "test-adres-elders"} & shown)
@@ -1860,6 +1860,7 @@ class InDeBrowser(unittest.TestCase):
         report = self.seen["adres"]["rapport"]
         self.assertTrue(report["print"]["unbroken"])
         # Only a box with many notices or list items may run over a page; the lists at the end may too.
+        # The notices are the made-up ones of the test (five in this box), so this does not hang on the data of the day.
         self.assertEqual([name for name in report["print"]["longBoxes"] if name not in ("Bronnen en beperkingen", "Links")], ["Publicaties over dit adres"])
         self.assertGreaterEqual(report["pdfPages"], 2)
         # Compact: the test address with every box and a test box was six pages on 20-11-2026.

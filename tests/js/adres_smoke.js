@@ -46,6 +46,9 @@ function addNotices(data) {
     notice("test-adres-straat", "Kappen van drie bomen, Burgemeester van de Mortelplein Tilburg", { locatieSoort: "benaderd" }),
     notice("test-adres-perceel", "Aanvraag omgevingsvergunning, Ingetekende geometrie", { lat: spot.lat, lon: spot.lon }),
     notice("test-adres-elders", "Aanvraag omgevingsvergunning, Burgemeester van de Mortelplein 118a te Goirle", { gemeente: "Goirle", overheid: "Goirle", lat: 51.5205, lon: 5.0655 }),
+    // A fifth notice in the box: the report then treats the box as long (more than four notices), whatever
+    // the data of the day holds. Until 25-12-2026 two real notices about this address did that by chance.
+    notice("test-adres-besluit", "Besluit op aanvraag omgevingsvergunning, Burgemeester van de Mortelplein 118a, 5037PL Tilburg", { fase: "Verleend", datum: "2026-11-12" }),
   ].concat(data.berichten);
 }
 
